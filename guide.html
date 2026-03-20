@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Guide des Médicaments — MedGuide TN</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo" style="cursor: pointer;" onclick="window.location.href='index.html'">
+        <span class="logo-icon">💊</span>
+        <span class="logo-text">MedGuide TN</span>
+      </div>
+      <div class="nav-search">
+        <input id="searchBar" type="search" placeholder="🔍 Rechercher par médicament, spécialité, catégorie..." />
+      </div>
+      <div class="nav-menu">
+        <a href="index.html#accueil" class="nav-link">Accueil</a>
+        <a href="#" class="nav-link active">Guide</a>
+        <a href="index.html#calculateur" class="nav-link">Calculateur</a>
+        <a href="index.html#urgence" class="nav-link">Urgence</a>
+      </div>
+    </div>
+  </nav>
+
+  <section id="guide" class="guide-section" style="padding-top: 100px;">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Guide des Médicaments</h2>
+        <div class="legend">
+          <span class="legend-item"><span class="badge ok">✅</span> Autorisé</span>
+          <span class="legend-item"><span class="badge no">❌</span> Interdit</span>
+          <span class="legend-note">⚠️ Toujours vérifier la notice et consulter le pharmacien</span>
+        </div>
+      </div>
+
+      <div class="table-controls">
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all">Tous</button>
+          <button class="filter-tab" data-filter="antalgique">Antalgiques</button>
+          <button class="filter-tab" data-filter="cardiovasculaire">Cardiovasculaires</button>
+          <button class="filter-tab" data-filter="antibiotique">Antibiotiques</button>
+          <button class="filter-tab" data-filter="diabete">Diabète</button>
+          <button class="filter-tab" data-filter="demence">Neurologie/Démence</button>
+          <button class="filter-tab" data-filter="anxiolytique">Anxiolytiques</button>
+          <button class="filter-tab" data-filter="digestif">Digestif</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="medTable">
+          <thead>
+            <tr>
+              <th>Principe actif (Spécialité)</th>
+              <th>Classe / Forme</th>
+              <th style="text-align: center;">Sécable</th>
+              <th style="text-align: center;">Gélule ouvrable</th>
+              <th style="text-align: center;">Triturable</th>
+              <th>Méthode d'administration</th>
+              <th>Infos Cliniques / RCP</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr>
+              <td colspan="7" style="text-align:center; padding: 20px;">
+                <em>Chargement des données depuis Excel...</em>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 MedGuide TN. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let allMedications = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const excelFileName = 'Liste médicaments écrasables_13032026.xlsx';
+      const targetSheetName = 'Liste nationale';
+
+      fetch(excelFileName)
+        .then(response => {
+          if (!response.ok) throw new Error("Erreur réseau");
+          return response.arrayBuffer();
+        })
+        .then(buffer => {
+          const workbook = XLSX.read(buffer, { type: 'array' });
+          let worksheet = workbook.SheetNames.includes(targetSheetName) 
+            ? workbook.Sheets[targetSheetName] 
+            : workbook.Sheets[workbook.SheetNames[0]];
+          
+          allMedications = XLSX.utils.sheet_to_json(worksheet, { defval: "" });
+          
+          // --- Vérifier si l'utilisateur vient de l'accueil avec une recherche
+          const urlParams = new URLSearchParams(window.location.search);
+          const initialSearch = urlParams.get('search');
+          const searchBar = document.getElementById('searchBar');
+
+          if (initialSearch && searchBar) {
+            searchBar.value = initialSearch;
+            // Déclencher la recherche
+            executeSearch(initialSearch.toLowerCase());
+          } else {
+            renderTable(allMedications);
+          }
+        })
+        .catch(error => {
+          document.getElementById('tableBody').innerHTML = `
+            <tr>
+              <td colspan="7" style="text-align:center; color: red;">
+                Erreur: Impossible de charger <b>${excelFileName}</b>.
+              </td>
+            </tr>`;
+        });
+
+      // Gérer la recherche en temps réel sur la page du guide
+      const searchBar = document.getElementById('searchBar');
+      if (searchBar) {
+        searchBar.addEventListener('input', (e) => {
+          executeSearch(e.target.value.toLowerCase());
+        });
+      }
+
+      // Fonction centrale de recherche
+      function executeSearch(searchTerm) {
+        const filteredData = allMedications.filter(row => {
+          return Object.values(row).some(value => 
+            String(value).toLowerCase().includes(searchTerm)
+          );
+        });
+        
+        document.querySelectorAll('.filter-tab').forEach(btn => btn.classList.remove('active'));
+        const allBtn = document.querySelector('[data-filter="all"]');
+        if(allBtn) allBtn.classList.add('active');
+
+        renderTable(filteredData);
+      }
+
+      // Gérer les filtres
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      filterTabs.forEach(tab => {
+        tab.addEventListener('click', (e) => {
+          filterTabs.forEach(btn => btn.classList.remove('active'));
+          e.target.classList.add('active');
+          
+          if(searchBar) searchBar.value = '';
+
+          const filterValue = e.target.getAttribute('data-filter');
+          let filteredData = [];
+
+          if (filterValue === 'all') {
+            filteredData = allMedications;
+          } else {
+            const keywords = {
+              'antalgique': ['analgésique', 'anti-inflammatoires', 'antalgique', 'anesthésique'],
+              'cardiovasculaire': ['bêta-bloquant', 'calcique', 'angiotensine', 'diurétique', 'antithrombotique'],
+              'antibiotique': ['antibactérien', 'antiviral', 'antibiotique', 'antifongique'],
+              'diabete': ['diabète', 'hypoglycémiant', 'insuline'],
+              'demence': ['alzheimer', 'démence', 'antiépileptique', 'parkinson', 'neurologique'],
+              'anxiolytique': ['anxiolytique', 'antidépresseur', 'hypnotique', 'psycholeptique'],
+              'digestif': ['digestif', 'antiémétique', 'laxatif', 'antidiarrhéique', 'ulcère', 'gastrique']
+            };
+
+            const searchTerms = keywords[filterValue] || [filterValue];
+            
+            filteredData = allMedications.filter(row => {
+              const classeATC = row['Libellé ATC3'] || '';
+              const formeGalenique = row['Forme galénique'] || '';
+              const classeFormeStr = (classeATC + " " + formeGalenique).toLowerCase();
+              return searchTerms.some(term => classeFormeStr.includes(term));
+            });
+          }
+
+          renderTable(filteredData);
+        });
+      });
+    });
+
+    // Dessiner le tableau
+    function renderTable(data) {
+      const tbody = document.getElementById('tableBody');
+      if(!tbody) return;
+      tbody.innerHTML = '';
+
+      if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:20px;">Aucun médicament trouvé pour cette recherche.</td></tr>`;
+        return;
+      }
+
+      data.forEach(row => {
+        const principeActif = row['Principe actif'] || 'N/A';
+        const forme = row['Forme galénique'] || '';
+        const classe = row['Libellé ATC3'] || 'N/A';
+        const preparation = row['Modalités de préparation'] || '';
+        const methodeAdmin = row["Méthode d'administration si médicament écrasé, ouvert ou délité"] || '';
+        const infosRCP = row["Informations RCP, notice patient et Thériaque"] || '';
+
+        const isSecable = forme.toLowerCase().includes('sécable') ? '✅' : '❌';
+        const isOuvrable = (preparation.includes('O') && !preparation.includes('NO')) ? '✅' : '❌'; 
+        const isTriturable = (preparation.includes('E') && !preparation.includes('NE')) ? '✅' : '❌';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${principeActif}</strong></td>
+          <td><span class="badge">${classe}</span><br><small>${forme}</small></td>
+          <td style="text-align: center;">${isSecable}</td>
+          <td style="text-align: center;">${isOuvrable}</td>
+          <td style="text-align: center;">${isTriturable}</td>
+          <td><small>${methodeAdmin ? methodeAdmin : '<em>Aucune instruction</em>'}</small></td>
+          <td><small>${infosRCP}</small></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+  </script>
+</body>
+</html>

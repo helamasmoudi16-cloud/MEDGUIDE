@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Guide Médical Interactif — Tunisie</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo" style="cursor: pointer;" onclick="window.location.href='index.html'">
+        <span class="logo-icon">💊</span>
+        <span class="logo-text">MedGuide TN</span>
+      </div>
+      <div class="nav-search">
+        <input id="searchBar" type="search" placeholder="🔍 Rechercher et appuyez sur Entrée..." />
+      </div>
+      <div class="nav-menu">
+        <a href="#accueil" class="nav-link active">Accueil</a>
+        <a href="guide.html" class="nav-link">Guide</a>
+        <a href="#calculateur" class="nav-link">Calculateur</a>
+        <a href="#urgence" class="nav-link">Urgence</a>
+      </div>
+    </div>
+  </nav>
+
+  <section id="accueil" class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-icon">🇹🇳</span>
+        <span>Made in Tunisia</span>
+      </div>
+      <h1 class="hero-title">
+        Guide Médical <span class="gradient-text">Interactif</span>
+        <br>pour la Tunisie
+      </h1>
+      <p class="hero-description">
+        Ce site web a été créé pour aider les <strong>pharmaciens</strong>, <strong>médecins</strong> et tout le 
+        <strong>personnel médical</strong> à optimiser l'administration des médicaments.
+      </p>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="window.location.href='guide.html'">
+          <span>📋</span> Consulter le Guide
+        </button>
+        <button class="btn-secondary" onclick="scrollToSection('calculateur')">
+          <span>🧮</span> Calculateur de Dose
+        </button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-cards">
+        <div class="med-card card-1"><div class="card-icon">💊</div><div class="card-title">Sécable</div></div>
+        <div class="med-card card-2"><div class="card-icon">🥄</div><div class="card-title">Triturable</div></div>
+        <div class="med-card card-3"><div class="card-icon">💧</div><div class="card-title">Dissolvable</div></div>
+        <div class="med-card card-4"><div class="card-icon">🏥</div><div class="card-title">Gériatrie</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container">
+      <h2 class="section-title">Fonctionnalités Innovantes</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3>Recherche Intelligente</h3>
+          <p>Trouvez instantanément toute information sur n'importe quel médicament.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚖️</div>
+          <h3>Calculateur de Dose</h3>
+          <p>Calculez automatiquement les doses selon le poids, l'âge et les conditions du patient.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🚨</div>
+          <h3>Guide d'Urgence</h3>
+          <p>Accès rapide aux informations critiques pour les situations d'urgence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculateur" class="calculator-section">
+    <div class="container">
+      <h2 class="section-title">Calculateur de Dose Intelligent</h2>
+      <div class="calculator-grid">
+        <div class="calc-form">
+          <div class="form-group">
+            <label>Médicament</label>
+            <select id="medSelect">
+              <option value="">Sélectionner un médicament</option>
+              <option value="paracetamol">Doliprane (Paracétamol)</option>
+              <option value="ibuprofen">Nurofen (Ibuprofène)</option>
+              <option value="amoxicillin">Clamoxyl (Amoxicilline)</option>
+              <option value="tramadol">Tramadol (Opioïde)</option>
+              <option value="atenolol">Tenormine (Aténolol)</option>
+              <option value="metformin">Stagid (Metformine)</option>
+              <option value="donepezil">Aricept (Donépézil)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Poids (kg)</label>
+              <input type="number" id="weight" placeholder="Ex: 70" min="1" max="200">
+            </div>
+            <div class="form-group">
+              <label>Âge (ans)</label>
+              <input type="number" id="age" placeholder="Ex: 35" min="0" max="120">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Population</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="population" value="adult" checked>
+                <span>Adulte</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="population" value="geriatric">
+                <span>Gériatrique (65+)</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="population" value="pediatric">
+                <span>Pédiatrique</span>
+              </label>
+            </div>
+          </div>
+          <button id="calculateBtn" class="btn-primary full-width">🧮 Calculer la Dose</button>
+        </div>
+        <div class="calc-result">
+          <div id="doseResult" class="result-display">
+            <div class="result-icon">💊</div>
+            <div class="result-text">Sélectionnez un médicament et entrez le poids/l'âge pour obtenir le dosage.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="urgence" class="emergency-section">
+    <div class="container">
+      <h2 class="section-title">🚨 Alertes Toxiques & Urgences</h2>
+      <div class="emergency-grid">
+        <div class="emergency-card critical">
+          <div class="emergency-header"><span class="emergency-icon">⚡</span><h3>Surdosages & Antidotes</h3></div>
+          <div class="emergency-content">
+            <p><strong>Paracétamol (>150mg/kg) :</strong> N-acétylcystéine</p>
+            <p><strong>Opiacés / Morphine :</strong> Naloxone</p>
+            <p><strong>Benzodiazépines :</strong> Flumazénil</p>
+            <p><strong>AVK (Sintrom/Previscan) :</strong> Vitamine K + PPSB</p>
+          </div>
+        </div>
+        <div class="emergency-card warning">
+          <div class="emergency-header"><span class="emergency-icon">☠️</span><h3>Interactions Mortelles</h3></div>
+          <div class="emergency-content">
+            <p><strong>Dérivés nitrés + Sildénafil :</strong> Choc cardiogénique et hypotension sévère</p>
+            <p><strong>Amiodarone + Macrolides/Quinolones :</strong> Torsades de pointes, arrêt cardiaque</p>
+            <p><strong>AVK + AINS :</strong> Risque d'hémorragie digestive ou cérébrale fatale</p>
+            <p><strong>Tramadol/ISRS + IMAO :</strong> Syndrome sérotoninergique mortel</p>
+            <p><strong>Méthotrexate + AINS :</strong> Pancytopénie / toxicité hématologique sévère</p>
+          </div>
+        </div>
+        <div class="emergency-card info">
+          <div class="emergency-header"><span class="emergency-icon">🚨</span><h3>Toxicités Majeures</h3></div>
+          <div class="emergency-content">
+            <p><strong>Lithium + IEC/AINS/Diurétiques :</strong> Surdosage en lithium (confusion, tremblements, coma)</p>
+            <p><strong>Statines + Macrolides/Azolés :</strong> Rhabdomyolyse aiguë et insuffisance rénale</p>
+            <p><strong>Digoxine + Diurétiques hypokaliémiants :</strong> Troubles du rythme ventriculaire toxiques</p>
+            <p><strong>Clozapine :</strong> Risque d'agranulocytose (NFS obligatoire)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 MedGuide TN. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Fait fonctionner la barre de recherche sur l'accueil (redirige vers le guide)
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchBar = document.getElementById('searchBar');
+      if (searchBar) {
+        searchBar.addEventListener('keypress', function (e) {
+          if (e.key === 'Enter') {
+            const query = encodeURIComponent(e.target.value);
+            window.location.href = 'guide.html?search=' + query;
+          }
+        });
+      }
+    });
+
+    // Permet un défilement fluide
+    function scrollToSection(sectionId) {
+      const element = document.getElementById(sectionId);
+      if(element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // LOGIQUE DU CALCULATEUR DE DOSE INTELLIGENT
+    document.getElementById('calculateBtn').addEventListener('click', function() {
+      const med = document.getElementById('medSelect').value;
+      const weight = parseFloat(document.getElementById('weight').value);
+      const age = parseInt(document.getElementById('age').value);
+      const pop = document.querySelector('input[name="population"]:checked').value;
+      const resultDiv = document.getElementById('doseResult');
+
+      if (!med) {
+        resultDiv.innerHTML = '<div class="result-text" style="color:#e74c3c;">Veuillez sélectionner un médicament.</div>';
+        return;
+      }
+      if (isNaN(weight) || weight <= 0) {
+        resultDiv.innerHTML = '<div class="result-text" style="color:#e74c3c;">Veuillez entrer un poids valide (en kg).</div>';
+        return;
+      }
+
+      let dose = "";
+      let warning = "";
+
+      switch (med) {
+        case 'paracetamol':
+          if (pop === 'pediatric') {
+            dose = `${Math.round(weight * 15)} mg par prise (toutes les 6 heures).`;
+            warning = "Ne pas dépasser 4 prises par jour (Max 60 mg/kg/jour).";
+          } else if (pop === 'geriatric') {
+            dose = "500 mg à 1000 mg par prise (espacées de 6 à 8h minimum).";
+            warning = "Max 3 g/jour chez le sujet âgé ou malnutri.";
+          } else {
+            dose = "500 mg à 1000 mg par prise (espacées de 4 à 6h minimum).";
+            warning = "Max 4 g/jour (ou 3 g/jour si le poids est < 50 kg).";
+          }
+          break;
+
+        case 'ibuprofen':
+          if (pop === 'pediatric') {
+            if (age < 0.25 || weight < 5) {
+              warning = "Contre-indiqué en dessous de 3 mois ou 5 kg sans avis médical strict.";
+            } else {
+              dose = `${Math.round(weight * 7.5)} mg à ${Math.round(weight * 10)} mg par prise (toutes les 6 à 8h).`;
+              warning = "Max 20 à 30 mg/kg/jour. A éviter impérativement en cas de varicelle (risque d'infection cutanée sévère).";
+            }
+          } else if (pop === 'geriatric') {
+            dose = "200 mg à 400 mg par prise.";
+            warning = "Prudence accrue. Risque gastro-intestinal, rénal et cardiovasculaire important. Utiliser la dose minimale efficace.";
+          } else {
+            dose = "200 mg à 400 mg par prise (toutes les 6h).";
+            warning = "Max 1200 mg/jour en automédication (jusqu'à 2400 mg/jour sur prescription médicale).";
+          }
+          break;
+
+        case 'amoxicillin':
+          if (pop === 'pediatric') {
+            const doseMin = Math.round((weight * 50) / 3);
+            const doseMax = Math.round((weight * 90) / 3);
+            dose = `${doseMin} mg à ${doseMax} mg par prise (à donner 3 fois par jour).`;
+            warning = "Posologie classique : 50 à 90 mg/kg/jour divisée en 2 ou 3 prises selon l'indication.";
+          } else {
+            dose = "1 g par prise (2 à 3 fois par jour) ou 500 mg (3 fois par jour).";
+            warning = "Adaptation obligatoire de la dose en cas d'insuffisance rénale.";
+          }
+          break;
+
+        case 'tramadol':
+          if (pop === 'pediatric') {
+            warning = "Contre-indiqué chez l'enfant de moins de 12 ans (voire 15 ans selon les spécialités). Risque de dépression respiratoire.";
+          } else if (pop === 'geriatric') {
+            dose = "50 mg par prise (toutes les 6 à 8h).";
+            warning = "Ne pas dépasser 300 mg/jour chez les patients de plus de 75 ans. Risque de confusion et de chutes.";
+          } else {
+            dose = "50 mg à 100 mg par prise (toutes les 4 à 6h).";
+            warning = "Max 400 mg/jour.";
+          }
+          break;
+
+        case 'atenolol':
+        case 'metformin':
+        case 'donepezil':
+          dose = "Se référer à la prescription médicale individuelle.";
+          warning = "Les doses pour ces traitements chroniques (Cardiovasculaire / Diabète / Neuro) ne se calculent pas simplement au poids. Elles doivent être titrées et individualisées par le médecin.";
+          break;
+      }
+
+      resultDiv.innerHTML = `
+        <div style="text-align: left; width: 100%; animation: fadeIn 0.3s ease-in-out;">
+          <h4 style="color: #27ae60; margin-bottom: 12px; font-size: 1.1em;">✓ Résultat du calcul</h4>
+          ${dose ? `<p style="font-size: 1.05em;"><strong>Dose recommandée :</strong> <br><span style="color: #2c3e50;">${dose}</span></p>` : ''}
+          ${warning ? `<div style="background-color: #fdeaea; border-left: 4px solid #e74c3c; padding: 10px; margin-top: 15px; border-radius: 4px;">
+            <p style="color: #c0392b; font-size: 0.9em; margin: 0;">⚠️ <strong>Attention :</strong> ${warning}</p>
+          </div>` : ''}
+          <p style="font-size: 0.75em; color: #7f8c8d; margin-top: 20px; border-top: 1px solid #ecf0f1; padding-top: 10px;">
+            <em>Note : Ce calculateur est un outil d'aide indicative. Il ne remplace en aucun cas le jugement clinique du praticien, ni les recommandations officielles (AMM).</em>
+          </p>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
